@@ -3,7 +3,7 @@
 import { dexFactory } from "@ston-fi/sdk";
 
 import { getRouter } from "@/lib/routers-repository";
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 export const getLpAccountData = async (
   routerAddress: string,
@@ -18,7 +18,7 @@ export const getLpAccountData = async (
 
     const { LpAccount } = dexFactory(routerInfo);
 
-    const lpAccount = tonApiClient.open(LpAccount.create(lpAccountAddress));
+    const lpAccount = sdkClient.open(LpAccount.create(lpAccountAddress));
 
     const lpAccountData = await lpAccount.getLpAccountData();
 

@@ -5,7 +5,7 @@ import { dexFactory } from "@ston-fi/sdk";
 import type { SendTransactionRequest } from "@tonconnect/ui-react";
 
 import { TON_ADDRESS } from "@/constants";
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 const getLpTxParams = async (
   simulation: Pick<
@@ -66,7 +66,7 @@ const getLpTxParams = async (
 
   const dexContracts = dexFactory(simulation.router);
 
-  const routerContract = tonApiClient.open(
+  const routerContract = sdkClient.open(
     dexContracts.Router.create(simulation.router.address),
   );
   const proxyTon = dexContracts.pTON.create(
@@ -133,12 +133,7 @@ const getLpTxParams = async (
     return routerContract.getProvideLiquidityJettonTxParams(jettonTxArgs);
   };
 
-  /**
-   * For Balances or two-sided Arbitrary provisions, we need to build two transactions.
-   * During the txParams generation, we are calling the TON API.
-   * * TON API by default rate limits requests to 1 per second.
-   * * To avoid hitting the rate limit, you need to specify apiKey for ton-api-client with high rate limit.
-   */
+  // For Balances or two-sided Arbitrary provisions, we need to build two transactions.
   const txParams = Promise.all(txsArgs.map(getProvideLiquidityTxParams));
 
   return txParams;

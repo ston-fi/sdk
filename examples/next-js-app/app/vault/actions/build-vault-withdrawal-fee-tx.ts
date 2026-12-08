@@ -5,7 +5,7 @@ import type { SendTransactionRequestWithMessages } from "@tonconnect/ui-react";
 
 import { TON_ADDRESS } from "@/constants";
 import { getRouter } from "@/lib/routers-repository";
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 type GetVaultParams = {
   userWalletAddress: string;
@@ -24,7 +24,7 @@ const getVault = async ({
     throw new Error("Unknown router");
   }
 
-  const router = tonApiClient.open(routerFactory(routerInfo));
+  const router = sdkClient.open(routerFactory(routerInfo));
 
   if (!("getVault" in router)) {
     throw new Error(`Vault contract does not exist in DEX ${DEX_VERSION.v1}`);
@@ -41,7 +41,7 @@ export async function buildVaultWithdrawalFeeTx(
   params: GetVaultParams[],
 ): Promise<SendTransactionRequestWithMessages["messages"]> {
   const vaults = (await Promise.all(params.map(getVault))).map((vault) =>
-    tonApiClient.open(vault),
+    sdkClient.open(vault),
   );
 
   const txParams = await Promise.all(

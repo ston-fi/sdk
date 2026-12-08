@@ -3,7 +3,7 @@
 import { StakeNftMinter } from "@ston-fi/stake-sdk";
 import type { SendTransactionRequestWithMessages } from "@tonconnect/ui-react";
 
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 import {
   MONTH_IN_SECONDS,
@@ -34,7 +34,7 @@ export async function buildStakeMessage(
     );
   }
 
-  const nftContract = tonApiClient.open(
+  const nftContract = sdkClient.open(
     StakeNftMinter.create(STAKE_MINTER_ADDRESS),
   );
 

@@ -3,12 +3,12 @@
 import { StakeNftItem } from "@ston-fi/stake-sdk";
 import type { SendTransactionRequestWithMessages } from "@tonconnect/ui-react";
 
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 export async function buildDestroyNftMessage(
   nftAddress: string,
 ): Promise<SendTransactionRequestWithMessages["messages"][number]> {
-  const nftContract = tonApiClient.open(StakeNftItem.create(nftAddress));
+  const nftContract = sdkClient.open(StakeNftItem.create(nftAddress));
   const txParams = await nftContract.getDestroyTxParams();
 
   return {

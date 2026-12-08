@@ -4,7 +4,7 @@ import { dexFactory } from "@ston-fi/sdk";
 import type { SendTransactionRequest } from "@tonconnect/ui-react";
 
 import { getRouter } from "@/lib/routers-repository";
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 export const buildLpRefundMessages = async ({
   routerAddress,
@@ -21,7 +21,7 @@ export const buildLpRefundMessages = async ({
 
   const { LpAccount } = dexFactory(routerInfo);
 
-  const lpAccount = tonApiClient.open(LpAccount.create(lpAccountAddress));
+  const lpAccount = sdkClient.open(LpAccount.create(lpAccountAddress));
 
   const txParams = await lpAccount.getRefundTxParams();
 

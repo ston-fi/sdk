@@ -10,7 +10,7 @@ import {
 import type { SendTransactionRequest } from "@tonconnect/ui-react";
 
 import { TON_ADDRESS } from "@/constants";
-import { tonApiClient } from "@/lib/ton-api-client";
+import { sdkClient } from "@/lib/sdk-client";
 
 const getSwapTxParams = async (
   simulation: SwapSimulation,
@@ -24,7 +24,7 @@ const getSwapTxParams = async (
 ) => {
   const dexContracts = dexFactory(simulation.router);
 
-  const router = tonApiClient.open(
+  const router = sdkClient.open(
     dexContracts.Router.create(simulation.router.address),
   );
 
