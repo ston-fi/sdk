@@ -1806,6 +1806,43 @@ describe("BaseRouterV2_1", () => {
     });
   });
 
+  describe("getLiquidityProvisionDisabled", () => {
+    it("should return true when liquidity provision is disabled", async () => {
+      const snapshot = createProviderSnapshot().number("-1");
+
+      const provider = createMockProviderFromSnapshot(snapshot);
+
+      const contract = provider.open(
+        BaseRouterV2_1.create(
+          "EQBjM7B2PKa82IPKrUFbMFaKeQDFGTMRnrvY1TmptC7Kxz7B",
+        ),
+      );
+
+      await expect(contract.getLiquidityProvisionDisabled()).resolves.toBe(
+        true,
+      );
+    });
+
+    it("should return false when the getter is absent", async () => {
+      const provider = createMockProvider();
+
+      vi.mocked(provider.get).mockRejectedValue(
+        new Error("Unable to execute get method. Got exit_code: 11"),
+      );
+
+      const contract = BaseRouterV2_1.create(ROUTER_ADDRESS);
+
+      await expect(
+        contract.getLiquidityProvisionDisabled(provider),
+      ).resolves.toBe(false);
+
+      expect(provider.get).toHaveBeenCalledExactlyOnceWith(
+        "get_liquidity_provision_disabled",
+        [],
+      );
+    });
+  });
+
   describe("getRouterData", () => {
     const snapshot = createProviderSnapshot()
       .number("101")

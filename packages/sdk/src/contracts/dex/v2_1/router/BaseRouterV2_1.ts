@@ -10,6 +10,7 @@ import {
 
 import type { AddressType, AmountType, QueryIdType } from "../../../../types";
 import { createJettonTransferMessage } from "../../../../utils/createJettonTransferMessage";
+import { parseTvmExitCode } from "../../../../utils/parseTvmExitCode";
 import { toAddress } from "../../../../utils/toAddress";
 import { Contract, type ContractOptions } from "../../../core/Contract";
 import { HOLE_ADDRESS } from "../../../core/constants";
@@ -821,6 +822,21 @@ export class BaseRouterV2_1 extends Contract {
       minor: result.stack.readNumber(),
       development: result.stack.readString(),
     };
+  }
+
+  public async getLiquidityProvisionDisabled(provider: ContractProvider) {
+    const result = await provider
+      .get("get_liquidity_provision_disabled", [])
+      .catch((error: unknown) => {
+        // This getter was added by a code upgrade and may be absent on non-upgraded routers.
+        if (parseTvmExitCode(error) === 11) {
+          return undefined;
+        }
+
+        throw error;
+      });
+
+    return result?.stack.readBoolean() ?? false;
   }
 
   public async getRouterData(provider: ContractProvider) {
