@@ -1,5 +1,13 @@
 # Changelog
 
+## 09-12-2026
+
+### @ston-fi/sdk@2.8.0
+
+#### Added
+
+- V2 router contracts were extended with the `getLiquidityProvisionDisabled` method to expose the liquidity provision disabled status introduced by a code upgrade. Returning `false` for routers without the new getter.
+
 ## 04-12-2025
 
 ### @ston-fi/stake-sdk@1.3.1
