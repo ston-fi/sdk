@@ -15,7 +15,7 @@ Read the [SDK documentation](https://docs.ston.fi/docs/developer-section/sdk) fo
 
 ## Example app
 
-We maintain a [React example app](https://sdk-demo-app.ston.fi) illustrating how to use the SDKs, with [source code](https://github.com/ston-fi/sdk/tree/main/examples/next-js-app) available.
+We maintain a [React example app](https://sdk-demo-app.ston.fi) illustrating how to use the SDKs, with [source code](https://github.com/ston-fi/sdk/tree/main/examples/react-app) available.
 
 ## SDKs
 

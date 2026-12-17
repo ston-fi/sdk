@@ -22,7 +22,7 @@ pnpm dev
 
 The root development command builds the local SDK packages before starting Next.js. Open [localhost:3000](http://localhost:3000) once the server is ready.
 
-The app includes default mainnet endpoints and staking contract addresses. To customize them, add local overrides in `examples/next-js-app/.env.development.local`.
+The app includes default mainnet endpoints and staking contract addresses. To customize them, add local overrides in `examples/react-app/.env.development.local`.
 
 ## Deployment
 

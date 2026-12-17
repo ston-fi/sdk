@@ -17,6 +17,6 @@
   },
   "linter": {
     "enabled": true,
-    "includes": ["**", "!examples/next-js-app/**"]
+    "includes": ["**", "!examples/react-app/**"]
   }
 }

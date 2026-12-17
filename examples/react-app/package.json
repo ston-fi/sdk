@@ -1,5 +1,5 @@
 {
-  "name": "@ston-fi/sdk-example-next-js-app",
+  "name": "@ston-fi/sdk-example-react-app",
   "private": true,
   "type": "module",
   "scripts": {

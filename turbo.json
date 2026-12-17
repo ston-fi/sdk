@@ -14,7 +14,7 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "@ston-fi/sdk-example-next-js-app#build": {
+    "@ston-fi/sdk-example-react-app#build": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],

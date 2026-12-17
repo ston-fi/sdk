@@ -38,7 +38,7 @@ pnpm install @ston-fi/sdk
 
 ### Take a look at the demo app
 
-We are providing a simple but fully functional demo app with the SDK usage in the next.js app to demonstrate the SDK functionality. The source code is open-sourced and can be found [here](https://github.com/ston-fi/sdk/tree/main/examples/next-js-app). Try this app at https://sdk-demo-app.ston.fi
+We are providing a simple but fully functional demo app with the SDK usage in the React app to demonstrate the SDK functionality. The source code is open-sourced and can be found [here](https://github.com/ston-fi/sdk/tree/main/examples/react-app). Try this app at https://sdk-demo-app.ston.fi
 
 ### Dive deep into the documentation
 

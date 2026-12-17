@@ -197,7 +197,7 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
-  examples/next-js-app:
+  examples/react-app:
     dependencies:
       '@radix-ui/react-avatar':
         specifier: 1.1.9
