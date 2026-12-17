@@ -14,7 +14,7 @@ const NavBarLink: React.FC<React.ComponentPropsWithoutRef<typeof Link>> = (
     <Link
       {...props}
       className={cn(
-        "transition-opacity duration-200 hover:opacity-75 p-2",
+        "p-2 transition-opacity duration-200 hover:opacity-75",
         pathname === props.href && "underline",
         props.className,
       )}

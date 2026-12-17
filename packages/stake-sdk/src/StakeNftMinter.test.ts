@@ -8,7 +8,6 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../sdk/src/test-utils";
-
 import { StakeNftMinter } from "./StakeNftMinter";
 
 const USER_WALLET_ADDRESS = "UQAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D_8noARLOaEAn";

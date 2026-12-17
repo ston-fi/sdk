@@ -8,9 +8,7 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../../test-utils";
-
 import { DEX_VERSION } from "../constants";
-
 import { LpAccountV1 } from "./LpAccountV1";
 
 const LP_ACCOUNT_ADDRESS = "EQD9KyZJ3cwbaDphNjXa_nJvxApEUJOvFGZrcbDTuke6Fs7B"; // LP account of `UQAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D_8noARLOaEAn` wallet for STON/GEMSTON pool

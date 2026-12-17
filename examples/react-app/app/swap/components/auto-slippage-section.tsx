@@ -16,7 +16,7 @@ export const AutoSlippageSection = (
 
   return (
     <section {...props}>
-      <div className="flex flex-1 gap-4 justify-between">
+      <div className="flex flex-1 justify-between gap-4">
         <Label htmlFor={controlId}>Auto slippage</Label>
         <Switch
           id={controlId}

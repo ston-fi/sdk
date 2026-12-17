@@ -5,9 +5,7 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../../test-utils";
-
 import { FARM_VERSION } from "../constants";
-
 import { FarmNftMinterV2 } from "./FarmNftMinterV2";
 
 const FARM_MINTER_ADDRESS = "EQD2Lh8GOHEKxkOhe1bXFut9hI4E3QVmSl7skPFJl7KUn_iI"; // ston/ton v2 farm minter

@@ -5,7 +5,6 @@ import { RefreshCw, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { useSwapSimulation } from "../hooks/swap-simulation-query";
-
 import { SwapSettings } from "./swap-settings";
 
 export const SwapFormHeader = () => {
@@ -13,7 +12,7 @@ export const SwapFormHeader = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <h1 className="text-xl leading-8 font-medium mr-auto">Swap</h1>
+      <h1 className="mr-auto text-xl leading-8 font-medium">Swap</h1>
 
       <Button
         variant="outline"

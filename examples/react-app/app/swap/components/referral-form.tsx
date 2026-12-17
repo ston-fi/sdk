@@ -12,6 +12,7 @@ import {
   percentToBps,
   validateFloatValue,
 } from "@/lib/utils";
+
 import {
   DEFAULT_REFERRAL_VALUE_PERCENT,
   MAX_REFERRAL_VALUE_PERCENT,
@@ -55,7 +56,7 @@ const ReferralAddressInput: React.FC<
   return (
     <div
       {...props}
-      className={cn("flex flex-col gap-1 w-full", props.className)}
+      className={cn("flex w-full flex-col gap-1", props.className)}
     >
       <label className="text-sm" htmlFor={id}>
         Referral address:
@@ -113,7 +114,7 @@ const ReferralValueInput: React.FC<
   return (
     <div
       {...props}
-      className={cn("flex flex-col gap-1 w-full", props.className)}
+      className={cn("flex w-full flex-col gap-1", props.className)}
     >
       <label className="text-sm" htmlFor={id}>
         Referral percentage:

@@ -10,7 +10,6 @@ import { CPIRouterV2_1 } from "./router/CPIRouterV2_1";
 import { StableRouterV2_1 } from "./router/StableRouterV2_1";
 import { WCPIRouterV2_1 } from "./router/WCPIRouterV2_1";
 import { WStableRouterV2_1 } from "./router/WStableRouterV2_1";
-
 import { VaultV2_1 } from "./vault/VaultV2_1";
 
 export { CPIRouterV2_1, StableRouterV2_1, WCPIRouterV2_1, WStableRouterV2_1 };

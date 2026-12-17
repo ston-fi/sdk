@@ -17,7 +17,6 @@ import { JettonMinter } from "../../sdk/src/contracts/core/JettonMinter";
 import type { AddressType, AmountType, QueryIdType } from "../../sdk/src/types";
 import { createJettonTransferMessage } from "../../sdk/src/utils/createJettonTransferMessage";
 import { toAddress } from "../../sdk/src/utils/toAddress";
-
 import { STAKE_OP_CODES } from "./constants";
 
 export interface StakeNftMinterOptions extends ContractOptions {

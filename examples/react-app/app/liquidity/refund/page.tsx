@@ -4,9 +4,9 @@ import { LpAccountDataSection } from "./components/lp-account-data-section";
 
 export default function LiquidityRefundPage() {
   return (
-    <section className="mx-auto w-full max-w-[500px] pt-4 md:pt-12 flex flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-[500px] flex-col gap-4 pt-4 md:pt-12">
       <div className="flex items-center gap-2">
-        <h1 className="text-xl leading-8 font-medium mr-auto">
+        <h1 className="mr-auto text-xl leading-8 font-medium">
           Refund liquidity
         </h1>
       </div>

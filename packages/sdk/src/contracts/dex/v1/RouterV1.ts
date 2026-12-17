@@ -11,8 +11,8 @@ import {
 import type { AddressType, AmountType, QueryIdType } from "../../../types";
 import { createJettonTransferMessage } from "../../../utils/createJettonTransferMessage";
 import { toAddress } from "../../../utils/toAddress";
-import { Contract, type ContractOptions } from "../../core/Contract";
 import { HOLE_ADDRESS } from "../../core/constants";
+import { Contract, type ContractOptions } from "../../core/Contract";
 import { JettonMinter } from "../../core/JettonMinter";
 import { pTON_VERSION } from "../../pTON";
 import type { AbstractPton } from "../../pTON/AbstractPton";

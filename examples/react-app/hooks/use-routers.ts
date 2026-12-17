@@ -1,6 +1,5 @@
-import { type UseQueryOptions, useQuery } from "@tanstack/react-query";
-
 import type { RouterInfo } from "@ston-fi/api";
+import { type UseQueryOptions, useQuery } from "@tanstack/react-query";
 
 import { getRouters } from "@/lib/routers-repository";
 

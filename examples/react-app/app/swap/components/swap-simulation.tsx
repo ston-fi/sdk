@@ -22,7 +22,7 @@ export const SwapSimulationPreview = (props: { className?: string }) => {
   }
 
   return (
-    <div {...props} className={cn("p-4 border rounded-md", props.className)}>
+    <div {...props} className={cn("rounded-md border p-4", props.className)}>
       {error ? (
         <SwapSimulationError error={error} />
       ) : data ? (
@@ -36,7 +36,7 @@ export const SwapSimulationPreview = (props: { className?: string }) => {
 
 const SwapSimulationError = ({ error }: { error: Error }) => {
   return (
-    <div className="text-red-500 whitespace-break-spaces">
+    <div className="whitespace-break-spaces text-red-500">
       Error: &nbsp;
       {error.message}
     </div>
@@ -59,7 +59,7 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
     <ul className="space-y-2">
       <button
         type="button"
-        className="border-b pb-2 flex items-center w-full gap-2"
+        className="flex w-full items-center gap-2 border-b pb-2"
         onClick={() =>
           setSwapRateDirection(
             swapRateDirection === "forward" ? "reverse" : "forward",
@@ -75,7 +75,7 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
       </button>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Offer amount:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(data.offerUnits, offerAsset.meta?.decimals ?? 9)}
           &nbsp;
           {offerAsset.meta?.symbol}
@@ -83,7 +83,7 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Ask amount:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(data.askUnits, askAsset.meta?.decimals ?? 9)}
           &nbsp;
           {askAsset.meta?.symbol}
@@ -91,7 +91,7 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Ask amount (min):</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(data.minAskUnits, askAsset.meta?.decimals ?? 9)}
           &nbsp;
           {askAsset.meta?.symbol}
@@ -99,13 +99,13 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Price impact:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {(Number(data.priceImpact) * 100).toFixed(2)}%
         </span>
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Slippage tolerance (max):</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {(
             Number(
               autoSlippageTolerance
@@ -118,7 +118,7 @@ const SwapSimulationData = ({ data }: { data: SwapSimulation }) => {
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Est. gas:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(
             data.gasParams.estimatedGasConsumption,
             9, // TON decimals

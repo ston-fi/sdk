@@ -10,8 +10,8 @@ import { StakeFormProvider } from "./providers/stake-form";
 export default function StakePage() {
   return (
     <>
-      <div className="max-w-[500px] w-full mx-auto space-y-4">
-        <h1 className="text-xl leading-8 font-medium mr-auto">
+      <div className="mx-auto w-full max-w-[500px] space-y-4">
+        <h1 className="mr-auto text-xl leading-8 font-medium">
           Stake your STON
         </h1>
         <StakeFormProvider>
@@ -21,7 +21,7 @@ export default function StakePage() {
 
       <WalletGuard
         fallback={
-          <p className="text-lg text-center">
+          <p className="text-center text-lg">
             Connect your wallet to see your NFTs.
           </p>
         }

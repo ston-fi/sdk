@@ -8,9 +8,7 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../../test-utils";
-
 import { FARM_VERSION } from "../constants";
-
 import { FarmNftItemV2 } from "./FarmNftItemV2";
 
 const FARM_NFT_ITEM_ADDRESS =

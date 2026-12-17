@@ -25,9 +25,9 @@ export const SlippageToleranceSection = (
   return (
     <section
       {...props}
-      className={cn("flex space-x-2 items-end", props.className)}
+      className={cn("flex items-end space-x-2", props.className)}
     >
-      <div className="grid items-center gap-1.5 w-full">
+      <div className="grid w-full items-center gap-1.5">
         <Label htmlFor={inputId}>Slippage Tolerance</Label>
         <Input
           id={inputId}

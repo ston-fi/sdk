@@ -9,7 +9,6 @@ import { Formatter } from "@/lib/formatter";
 import { cn } from "@/lib/utils";
 
 import { useWalletVaultsQuery } from "../hooks/use-wallet-vaults-query";
-
 import { ClaimWithdrawalFeeButton } from "./claim-fee-button";
 
 type VaultInfo = NonNullable<
@@ -84,7 +83,7 @@ const VaultListItem: React.FC<
     <Card
       {...props}
       className={cn(
-        "px-4 py-2 grid sm:grid-cols-1 md:grid-cols-[200px_auto_100px] gap-x-4 gap-y-2 items-center",
+        "grid items-center gap-x-4 gap-y-2 px-4 py-2 sm:grid-cols-1 md:grid-cols-[200px_auto_100px]",
         props.className,
       )}
     >
@@ -94,7 +93,7 @@ const VaultListItem: React.FC<
           href={blockchainExplorer.contract(vault.vaultAddress)}
           target="_blank"
           rel="noreferrer"
-          className="underline inline-flex items-center gap-1 ml-1 hover:text-primary"
+          className="ml-1 inline-flex items-center gap-1 underline hover:text-primary"
         >
           {Formatter.address(vault.vaultAddress)}
           <ExternalLink className="size-4" />

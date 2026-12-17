@@ -8,7 +8,6 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../sdk/src/test-utils";
-
 import { StakeNftItem, StakeNftItemStatus } from "./StakeNftItem";
 
 const STAKE_NFT_ADDRESS = "EQB_m_TcwPtapTWxf503QG2VwjkM10LuuBbXkOPfebdz5oHl";

@@ -6,7 +6,6 @@ import type {
 } from "@ton/ton";
 
 import type { AddressType, AmountType, QueryIdType } from "../../types";
-
 import type { pTON_VERSION } from "./constants";
 
 export interface AbstractPton {

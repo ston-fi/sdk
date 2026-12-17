@@ -19,7 +19,7 @@ export const LiquidityProvideSimulationPreview = (props: {
   }
 
   return (
-    <div {...props} className={cn("p-4 border rounded-md", props.className)}>
+    <div {...props} className={cn("rounded-md border p-4", props.className)}>
       {error ? (
         <LiquidityProvideSimulationError error={error} />
       ) : data ? (
@@ -33,7 +33,7 @@ export const LiquidityProvideSimulationPreview = (props: {
 
 const LiquidityProvideSimulationError = ({ error }: { error: Error }) => {
   return (
-    <div className="text-red-500 whitespace-break-spaces">
+    <div className="whitespace-break-spaces text-red-500">
       Error: &nbsp;
       {"data" in error && typeof error.data === "string"
         ? error.data
@@ -57,19 +57,19 @@ const LiquidityProvideSimulationData = ({
     <ul className="space-y-2">
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>{assetA.meta?.symbol}:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(data.minTokenAUnits, assetA.meta?.decimals ?? 9)}
         </span>
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>{assetB.meta?.symbol}:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.units(data.minTokenBUnits, assetB.meta?.decimals ?? 9)}
         </span>
       </li>
       <li className="grid grid-cols-[max-content__1fr] gap-2">
         <b>Price impact:</b>
-        <span className="overflow-hidden text-ellipsis text-right">
+        <span className="overflow-hidden text-right text-ellipsis">
           {Formatter.percent(Number.parseFloat(data.priceImpact))}
         </span>
       </li>

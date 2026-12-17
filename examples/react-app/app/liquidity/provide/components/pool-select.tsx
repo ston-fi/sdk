@@ -21,6 +21,7 @@ import {
 import { usePoolsByAssetsQuery } from "@/hooks/use-pools-by-assets-query";
 import { Formatter } from "@/lib/formatter";
 import { cn } from "@/lib/utils";
+
 import {
   useLiquidityProvideForm,
   useLiquidityProvideFormDispatch,
@@ -79,7 +80,7 @@ export const PoolSelect = () => {
             <CommandGroup>
               {data?.map((pool) => (
                 <CommandItem
-                  className="flex gap-2 justify-between"
+                  className="flex justify-between gap-2"
                   key={pool.address}
                   value={pool.address}
                   keywords={[pool.address].filter(Boolean)}

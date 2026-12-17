@@ -130,9 +130,9 @@
 }
 
 button[data-tc-connect-button] {
-  @apply bg-primary transform-none!;
+  @apply transform-none! bg-primary;
 }
 
 button[data-tc-dropdown-button] {
-  @apply shadow-md transform-none!;
+  @apply transform-none! shadow-md;
 }

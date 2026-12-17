@@ -7,12 +7,12 @@ import { Badge } from "@/components/ui/badge";
 
 export function Header() {
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background justify-between">
+    <header className="sticky top-0 flex h-16 items-center justify-between gap-4 border-b bg-background">
       <section className="container flex items-center gap-4">
         <a
           href="https://ston.fi/"
           target="_blank noopener noreferrer"
-          className="hover:opacity-80 transition-opacity relative mr-auto"
+          className="relative mr-auto transition-opacity hover:opacity-80"
         >
           <Image
             src="https://static.ston.fi/branbook/ston/logo/black.svg"
@@ -20,7 +20,7 @@ export function Header() {
             height={40}
             alt="logo"
           />
-          <Badge className="absolute rotate-[-13deg] -right-7 -bottom-1 scale-[0.8]">
+          <Badge className="absolute -right-7 -bottom-1 scale-[0.8] rotate-[-13deg]">
             example
           </Badge>
         </a>
@@ -29,7 +29,7 @@ export function Header() {
         <a
           href="https://github.com/ston-fi/sdk"
           target="_blank noopener noreferrer"
-          className="hover:opacity-60 transition-opacity"
+          className="transition-opacity hover:opacity-60"
         >
           <svg
             role="img"
@@ -43,7 +43,7 @@ export function Header() {
         <a
           href="https://docs.ston.fi/docs/developer-section/sdk"
           target="_blank noopener noreferrer"
-          className="hover:opacity-60 transition-opacity"
+          className="transition-opacity hover:opacity-60"
         >
           <svg
             role="img"

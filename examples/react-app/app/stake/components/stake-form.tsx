@@ -96,7 +96,7 @@ function StakeFormDuration(
           key={option}
           variant={state.durationMonths === option ? "outline" : "ghost"}
           onClick={() => setDurationMonths(option)}
-          className="px-4 w-1/4"
+          className="w-1/4 px-4"
         >
           {option} months
         </Button>

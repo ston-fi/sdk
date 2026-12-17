@@ -42,7 +42,7 @@ export const SwapForm = (props: { className?: string }) => {
         <section>
           <OfferAssetHeader className="mb-1" />
           <div className="flex gap-2">
-            <OfferAssetSelect className="min-w-[150px] w-1/3 max-w-[150px]" />
+            <OfferAssetSelect className="w-1/3 max-w-[150px] min-w-[150px]" />
             <OfferAssetInput />
           </div>
         </section>
@@ -50,7 +50,7 @@ export const SwapForm = (props: { className?: string }) => {
         <section className="flex flex-col gap-1">
           <AskAssetHeader />
           <div className="flex gap-2">
-            <AskAssetSelect className="min-w-[150px] w-1/3 max-w-[150px]" />
+            <AskAssetSelect className="w-1/3 max-w-[150px] min-w-[150px]" />
             <AskAssetInput />
           </div>
         </section>

@@ -58,7 +58,7 @@ export function AssetSelect({
   };
 
   if (loading) {
-    return <Skeleton className={cn("w-full h-10", className)} />;
+    return <Skeleton className={cn("h-10 w-full", className)} />;
   }
 
   return (
@@ -102,7 +102,7 @@ export function AssetSelect({
                   keywords={[asset.meta?.symbol].filter(Boolean)}
                   onSelect={handleAssetSelect}
                 >
-                  <Avatar className="w-6 h-6 aspect-square">
+                  <Avatar className="aspect-square h-6 w-6">
                     <AvatarImage
                       src={asset.meta?.imageUrl}
                       alt={asset.meta?.displayName ?? asset.meta?.symbol}

@@ -15,9 +15,7 @@ export abstract class Contract implements ContractInterface {
 
   public static create<
     T extends Contract,
-    C extends new (
-      address: AddressType,
-    ) => T,
+    C extends new (address: AddressType) => T,
   >(this: C, address: AddressType) {
     // biome-ignore lint/complexity/noThisInStatic: this here is a derived class
     return new this(address) as InstanceType<C>;

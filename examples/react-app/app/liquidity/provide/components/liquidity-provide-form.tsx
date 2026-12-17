@@ -50,7 +50,7 @@ export const LiquidityProvideForm = (props: { className?: string }) => {
         <section>
           <AssetAHeader className="mb-1" />
           <div className="flex gap-2">
-            <AssetASelect className="min-w-[150px] w-1/3 max-w-[150px]" />
+            <AssetASelect className="w-1/3 max-w-[150px] min-w-[150px]" />
             <AssetAInput />
           </div>
         </section>
@@ -58,7 +58,7 @@ export const LiquidityProvideForm = (props: { className?: string }) => {
         <section className="flex flex-col gap-1">
           <AssetBHeader />
           <div className="flex gap-2">
-            <AssetBSelect className="min-w-[150px] w-1/3 max-w-[150px]" />
+            <AssetBSelect className="w-1/3 max-w-[150px] min-w-[150px]" />
             <AssetBInput />
           </div>
         </section>
@@ -204,11 +204,11 @@ const PoolSection = (props: { className?: string }) => {
   return (
     <section
       className={cn(
-        "grid grid-cols-[1fr_100px] gap-y-1 gap-x-2",
+        "grid grid-cols-[1fr_100px] gap-x-2 gap-y-1",
         props.className,
       )}
     >
-      <span className="inline-flex items-center text-sm text-muted-foreground col-span-2">
+      <span className="col-span-2 inline-flex items-center text-sm text-muted-foreground">
         Pool
         {pool ? (
           <a

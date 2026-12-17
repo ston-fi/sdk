@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 import type { WalletStakeInfo } from "../actions/get-wallet-stake-info";
 import { walletStakeInfoQueryOptions } from "../hooks/use-wallet-stake-nft-query";
-
 import { NftListItem } from "./nft-list-item";
 
 export function NftList({
@@ -28,7 +27,7 @@ export function NftList({
       <div
         {...props}
         className={cn(
-          "grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
+          "grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
           props.className,
         )}
       >
@@ -42,7 +41,7 @@ export function NftList({
   if (error) {
     return (
       <div {...props}>
-        <pre className="text-red-500 whitespace-pre-wrap">
+        <pre className="whitespace-pre-wrap text-red-500">
           Error loading NFTs: {error.message}
         </pre>
       </div>
@@ -61,7 +60,7 @@ export function NftList({
     <div
       {...props}
       className={cn(
-        "grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
+        "grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
         props.className,
       )}
     >

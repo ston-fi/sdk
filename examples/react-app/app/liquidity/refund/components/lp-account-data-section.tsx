@@ -17,7 +17,7 @@ export function LpAccountDataSection(
   if (isLoading) {
     return (
       <div {...props}>
-        <Skeleton className={cn(previewClassName, "w-full h-[96px]")} />
+        <Skeleton className={cn(previewClassName, "h-[96px] w-full")} />
       </div>
     );
   }

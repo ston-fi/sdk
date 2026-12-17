@@ -26,11 +26,10 @@ function validateAddress(address: unknown, options: { required?: boolean }) {
   return null;
 }
 
-interface AddressInputProps
-  extends Omit<
-    React.ComponentPropsWithoutRef<typeof Input>,
-    "value" | "onChange"
-  > {
+interface AddressInputProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof Input>,
+  "value" | "onChange"
+> {
   label?: React.ReactNode;
   address: string;
   onAddressChange: (address: string) => void;

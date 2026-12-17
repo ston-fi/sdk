@@ -1,8 +1,5 @@
 export { StakeNftStatus } from "@ston-fi/api";
-export {
-  DAY_IN_SECONDS,
-  MONTH_IN_SECONDS,
-} from "@ston-fi/stake-sdk";
+export { DAY_IN_SECONDS, MONTH_IN_SECONDS } from "@ston-fi/stake-sdk";
 
 export const STAKE_MINTER_ADDRESS =
   process.env.NEXT_PUBLIC_STAKE_MINTER_ADDRESS ??

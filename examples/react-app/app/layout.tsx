@@ -9,6 +9,7 @@ import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 
 import { Providers } from "./providers";
+
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -34,11 +35,11 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body className={cn(inter.className, "flex flex-col min-h-[100svh]")}>
+      <body className={cn(inter.className, "flex min-h-[100svh] flex-col")}>
         <Providers>
           <Header />
           <NavBar className="mx-auto" links={navBarLinks} />
-          <main className="container flex flex-col flex-1 h-full py-10">
+          <main className="container flex h-full flex-1 flex-col py-10">
             {children}
           </main>
           <Toaster />

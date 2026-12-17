@@ -50,7 +50,7 @@ const tonApiClient = new TonClient({
 
 const walletKeyPair = await mnemonicToPrivateKey(
   // replace with your mnemonic words
-  ["your", "mnemonic", "words", "here"]
+  ["your", "mnemonic", "words", "here"],
 );
 
 const wallet = tonApiClient.open(
@@ -61,22 +61,20 @@ const wallet = tonApiClient.open(
   }),
 );
 
-const STAKE_CONTRACT_ADDRESS = "EQATQPeCwtMzQ9u54nTjUNcK4n_0VRSxPOOROLf_IE0OU3XK"; // STON stake contract
+const STAKE_CONTRACT_ADDRESS =
+  "EQATQPeCwtMzQ9u54nTjUNcK4n_0VRSxPOOROLf_IE0OU3XK"; // STON stake contract
 const STAKE_JETTON_ADDRESS = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO"; // STON jetton minter
 
 const stakeContract = tonApiClient.open(
   StakeNftMinter.create(STAKE_CONTRACT_ADDRESS),
 );
 
-await stakeContract.sendStake(
-  wallet.sender(walletKeyPair.secretKey),
-  {
-    jettonAddress: STAKE_JETTON_ADDRESS,
-    userWalletAddress: wallet.address,
-    jettonAmount: toNano("1"), // 1 STON
-    durationSeconds: MONTH_IN_SECONDS * 3, // min - 3; max - 24 months
-  }
-);
+await stakeContract.sendStake(wallet.sender(walletKeyPair.secretKey), {
+  jettonAddress: STAKE_JETTON_ADDRESS,
+  userWalletAddress: wallet.address,
+  jettonAmount: toNano("1"), // 1 STON
+  durationSeconds: MONTH_IN_SECONDS * 3, // min - 3; max - 24 months
+});
 ```
 
 ### Unstake
@@ -92,7 +90,7 @@ const tonApiClient = new TonClient({
   endpoint: "https://toncenter.com/api/v2/jsonRPC",
 });
 
-const STAKE_NFT_ADDRESS = "" // put your nft address here
+const STAKE_NFT_ADDRESS = ""; // put your nft address here
 
 const stakeNftContract = tonApiClient.open(
   StakeNftItem.create(STAKE_NFT_ADDRESS),
@@ -109,17 +107,19 @@ function UnstakeAction() {
 
         await tonConnectUI.sendTransaction({
           validUntil: Math.floor(Date.now() / 1000) + 5 * 60, // 5 minutes
-          messages: [{
-            address: unstakeTxParams.to.toString(),
-            amount: unstakeTxParams.value.toString(),
-            payload: unstakeTxParams.body?.toBoc().toString("base64"),
-          }],
+          messages: [
+            {
+              address: unstakeTxParams.to.toString(),
+              amount: unstakeTxParams.value.toString(),
+              payload: unstakeTxParams.body?.toBoc().toString("base64"),
+            },
+          ],
         });
       }}
     >
       Unstake {STAKE_NFT_ADDRESS}
     </button>
-  )
+  );
 }
 ```
 

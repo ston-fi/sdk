@@ -41,14 +41,14 @@ export function NftListItem({
             className="size-[60px] rounded-xl"
           />
 
-          <div className="w-full flex flex-col gap-1">
+          <div className="flex w-full flex-col gap-1">
             <a
               href={blockchainExplorer.contract(nft.address)}
               target="_blank"
               rel="noreferrer"
               className="underline hover:text-primary"
             >
-              <h4 className="w-full gap-1 flex items-center">
+              <h4 className="flex w-full items-center gap-1">
                 {Formatter.address(nft.address)}
                 <ExternalLink className="size-4" />
               </h4>
@@ -63,7 +63,7 @@ export function NftListItem({
       <CardContent>
         <div className="w-full text-sm">
           <div className="flex items-center justify-between">
-            <p className="font-medium whitespace-nowrap truncate">
+            <p className="truncate font-medium whitespace-nowrap">
               {nft.status === StakeNftStatus.Active ? "Staked:" : "Ex. staked:"}
             </p>
             <p className="text-end">
@@ -71,7 +71,7 @@ export function NftListItem({
             </p>
           </div>
           <div className="flex items-center justify-between">
-            <p className="font-medium whitespace-nowrap truncate">Earned:</p>
+            <p className="truncate font-medium whitespace-nowrap">Earned:</p>
             <p className="text-end">
               {Formatter.units(nft.mintedGemston, 9)} GEMSTON
             </p>
@@ -114,7 +114,7 @@ export function NftListItem({
                       <Button
                         {...buttonProps}
                         className={cn(
-                          "opacity-50 cursor-help",
+                          "cursor-help opacity-50",
                           buttonProps.className,
                         )}
                       />

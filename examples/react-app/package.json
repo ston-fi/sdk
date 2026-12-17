@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "format": "biome format --write .",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -44,9 +44,6 @@
     "@types/node": "^22.15.19",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "eslint": "9.39.5",
-    "eslint-config-next": "16.4.4",
-    "globals": "15.15.0",
     "postcss": "8.5.3",
     "tailwindcss": "4.1.7"
   }

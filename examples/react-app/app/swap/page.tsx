@@ -6,7 +6,7 @@ import { SwapSimulationPreview } from "./components/swap-simulation";
 
 export default function Home() {
   return (
-    <section className="mx-auto w-full max-w-[500px] pt-4 md:pt-12 flex flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-[500px] flex-col gap-4 pt-4 md:pt-12">
       <SwapFormHeader />
       <SwapForm />
       <ReferralForm />

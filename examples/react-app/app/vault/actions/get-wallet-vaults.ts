@@ -1,6 +1,7 @@
 "use server";
 
 import { fromUnits } from "@ston-fi/sdk";
+
 import { stonApiClient } from "@/lib/ston-api-client";
 
 export async function getWalletVaults(params: { userWalletAddress: string }) {

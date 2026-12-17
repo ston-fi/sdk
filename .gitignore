@@ -16,6 +16,7 @@ pnpm-debug.log*
 node_modules
 dist
 coverage
+.vitest
 .turbo
 *.local
 

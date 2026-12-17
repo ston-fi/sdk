@@ -8,9 +8,7 @@ import {
   createProviderSnapshot,
   setup,
 } from "../../../test-utils";
-
 import { pTON_VERSION } from "../constants";
-
 import { PtonV2_1 } from "./PtonV2_1";
 
 const PROXY_TON_ADDRESS = "EQACS30DNoUQ7NfApPvzh7eBmSZ9L4ygJ-lkNWtba8TQT1h7";

@@ -2,7 +2,11 @@
   "$schema": "https://turborepo.dev/schema.json",
   "agentGuidance": false,
   "ui": "tui",
-  "globalDependencies": ["biome.json", "tsconfig.base.json"],
+  "globalDependencies": [
+    ".oxlintrc.json",
+    ".oxfmtrc.json",
+    "tsconfig.base.json"
+  ],
   "tasks": {
     "dev": {
       "cache": false,

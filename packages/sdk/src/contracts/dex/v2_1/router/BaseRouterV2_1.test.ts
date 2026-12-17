@@ -559,6 +559,9 @@ describe("BaseRouterV2_1", () => {
 
     it(
       "should build expected tx params",
+      {
+        timeout: 130 * 1000,
+      },
       async () => {
         const contract = provider.open(BaseRouterV2_1.create(ROUTER_ADDRESS));
 
@@ -573,9 +576,6 @@ describe("BaseRouterV2_1", () => {
           '"te6cckEBAwEA+wABsA+KfqUAAAAAAAAAAEHc1lAIABcPxIIJBRXcFelHACr/pLM4lgs7tR2lSYWSfwf2QNi1AAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D/8noARLOaCBycOAEBAeFmZN4qgAtkxztQgmDNmKE4QgLlz+AxRQODLmEwpBaS9hgwusAA0ABCfEuqVfYHrDiNDPPM9YDx7JZlVkHPpjQP/yegBEs5ogAIT4l1Sr7A9YcRoZ55nrAePZLMqsg59MaB/+T0AIlnNAAAAAAAAAHCQAIAU0C+vCAIACE+JdUq+wPWHEaGeeZ6wHj2SzKrIOfTGgf/k9ACJZzQAAAFEGHurak="',
         );
         expect(params.value).toMatchInlineSnapshot("300000000n");
-      },
-      {
-        timeout: 130 * 1000,
       },
     );
 

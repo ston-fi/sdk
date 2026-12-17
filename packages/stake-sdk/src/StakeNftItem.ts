@@ -13,7 +13,6 @@ import {
 } from "../../sdk/src/contracts/core/Contract";
 import type { AddressType, AmountType, QueryIdType } from "../../sdk/src/types";
 import { createSbtDestroyMessage } from "../../sdk/src/utils/createSbtDestroyMessage";
-
 import { STAKE_OP_CODES } from "./constants";
 
 export const StakeNftItemStatus = {

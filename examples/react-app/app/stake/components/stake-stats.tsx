@@ -5,7 +5,7 @@ import { stonApiClient } from "@/lib/ston-api-client";
 
 const StakingStatsContainer = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
       {children}
     </div>
   );
@@ -53,7 +53,7 @@ export async function StakingStatsContent() {
         <Card
           // biome-ignore lint/suspicious/noArrayIndexKey: not important here
           key={index}
-          className=" h-[80px] p-2 flex justify-center flex-col gap-1"
+          className="flex h-[80px] flex-col justify-center gap-1 p-2"
         >
           {stat.title}
           {stat.value}
@@ -64,5 +64,5 @@ export async function StakingStatsContent() {
 }
 
 export function StakingStatsFallback() {
-  return <div className="w-full h-[80px]" />;
+  return <div className="h-[80px] w-full" />;
 }

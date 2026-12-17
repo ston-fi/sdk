@@ -9,9 +9,9 @@ import { VaultClaimParamsProvider } from "./providers";
 
 export default function VaultPage() {
   return (
-    <section className="mx-auto w-full max-w-[800px] pt-4 md:pt-12 flex flex-col gap-4">
+    <section className="mx-auto flex w-full max-w-[800px] flex-col gap-4 pt-4 md:pt-12">
       <section className="spaced-x-2">
-        <h1 className="text-xl font-medium w-full">Vault</h1>
+        <h1 className="w-full text-xl font-medium">Vault</h1>
         <p>
           Read more about the vault contract in the{" "}
           <a
@@ -42,7 +42,7 @@ function VaultPageContentWithWallet() {
 
 function VaultPageContentWithoutWallet() {
   return (
-    <Card className="w-full h-[290px] flex items-center justify-center">
+    <Card className="flex h-[290px] w-full items-center justify-center">
       Please connect your wallet first
     </Card>
   );
