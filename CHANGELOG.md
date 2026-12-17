@@ -1,5 +1,55 @@
 # Changelog
 
+## 17-12-2026
+
+- Moved the example app from `examples/next-js-app` to `examples/react-app`.
+- Replaced Biome and ESLint with Oxlint for linting and Oxfmt for formatting.
+- Upgraded the monorepo to TypeScript 7 and Vitest 5.
+
+### @ston-fi/sdk@3.0.1
+
+This major release changes how we build the SDK and raises the minimum supported version of `@ton/ton`. Most users can upgrade without changing their code. If you use `instanceof` with DEX v2 contracts, see [Breaking changes](#breaking-changes).
+
+#### Breaking changes
+
+- Raised the minimum supported version of `@ton/ton` from `13.9.0` to `13.11.0`. Support for versions 14, 15 and 16 is unchanged.
+- DEX v2.1 and v2.2 routers, pools, LP accounts and vaults now share the same v2 base classes. Previously, v2.2 classes extended their v2.1 counterparts directly. This made it difficult to update the SDK when an on-chain code upgrade affected only one contract version.
+
+  If you use `instanceof`, check against the class that matches the contract version.
+
+  ```ts
+  import { DEX } from "@ston-fi/sdk";
+
+  const router = DEX.v2_2.Router.CPI.create("EQ..");
+
+  router instanceof DEX.v2_1.Router.CPI; // SDK 2.x: true, SDK 3.x: false
+  router instanceof DEX.v2_2.Router.CPI; // SDK 2.x: true, SDK 3.x: true
+  ```
+
+- Switched the SDK build from tsup to tsdown.
+  - The compressed npm package shrank by about 33%, from 183 kB in 2.8.0 to 123 kB in 3.0.1.
+  - Both the ESM and CommonJS builds of the SDK now target ES2022.
+  - The file structure inside `dist` has changed. Public import paths remain unchanged. Internal file paths are not part of the SDK's public API. But if you imported files directly from `dist`, switch to the corresponding public exports.
+
+    ```diff
+    - import { CPIRouterV2_2 } from "@ston-fi/sdk/dist/contracts/dex/v2_2/index.js";
+    + import { CPIRouterV2_2 } from "@ston-fi/sdk/dex/v2_2";
+    ```
+
+#### Added
+
+- Added named exports for routers, pools and LP accounts in DEX v1 and for NFT items and minters in FARM v1, v2 and v3. The existing `DEX` and `FARM` exports are still available.
+
+  ```ts
+  import { RouterV1, PoolV1, LpAccountV1 } from "@ston-fi/sdk/dex/v1";
+  import { FarmNftItemV3, FarmNftMinterV3 } from "@ston-fi/sdk/farm/v3";
+  ```
+
+#### Fixed
+
+- `Client` now intercepts `get_wallet_address` calls in `runMethod` instead of `callGetMethod`. This restores jetton wallet address lookups through the STON.fi API.
+- Increased `FarmNftItemV3.gasConstants.unstakePerPool` from 0.13 to 0.15 TON. This increases the gas amount for each additional reward pool when unstaking.
+
 ## 09-12-2026
 
 ### @ston-fi/sdk@2.8.0
@@ -13,6 +63,7 @@
 ### @ston-fi/stake-sdk@1.3.1
 
 #### Fixed
+
 - the `MONTH_IN_SECONDS` constant value was changed from `2592000` to `2629800` to match the contract value.
 
 ## 13-11-2025
@@ -33,6 +84,7 @@
 - monorepo tsconfig was refactored from being a package to just a file in the root
 
 ### @ston-fi/sdk@2.6.0
+
 ### @ston-fi/stake-sdk@1.3.0
 
 #### Added
@@ -89,6 +141,7 @@ const usdtUnits = toUnits("1", 6);
 ## [2.4.0]
 
 With this release, we are adding two new Router & Pool types:
+
 - `WCPI`
 - `WStable`
 
@@ -96,21 +149,21 @@ Previously we used BaseRouter/BasePool classes to call the contract classes but 
 
 ```ts
 export const DEX = {
- Router: {
-  CPI: CPIRouterV2_2,
-  Stable: StableRouterV2_2,
-  WCPI: WCPIRouterV2_2,
-  WStable: WStableRouterV2_2,
- },
- Pool: {
-  CPI: CPIPoolV2_2,
-  Stable: StablePoolV2_2,
-  WCPI: WCPIPoolV2_2,
-  WStable: WStablePoolV2_2,
- },
- LpAccount: LpAccountV2_2,
- Vault: VaultV2_2,
- pTON: PtonV2_1,
+  Router: {
+    CPI: CPIRouterV2_2,
+    Stable: StableRouterV2_2,
+    WCPI: WCPIRouterV2_2,
+    WStable: WStableRouterV2_2,
+  },
+  Pool: {
+    CPI: CPIPoolV2_2,
+    Stable: StablePoolV2_2,
+    WCPI: WCPIPoolV2_2,
+    WStable: WStablePoolV2_2,
+  },
+  LpAccount: LpAccountV2_2,
+  Vault: VaultV2_2,
+  pTON: PtonV2_1,
 };
 ```
 
@@ -134,7 +187,9 @@ import { dexFactory } from "@ston-fi/sdk";
 
 const stonApi = new StonApiClient();
 
-const routerInfo = await stonApi.getRouter("EQCS4UEa5UaJLzOyyKieqQOQ2P9M-7kXpkO5HnP3Bv250cN3");
+const routerInfo = await stonApi.getRouter(
+  "EQCS4UEa5UaJLzOyyKieqQOQ2P9M-7kXpkO5HnP3Bv250cN3",
+);
 
 // ^ {
 //   address: 'EQCS4UEa5UaJLzOyyKieqQOQ2P9M-7kXpkO5HnP3Bv250cN3',
@@ -159,37 +214,37 @@ const contracts = dexFactory(routerInfo);
 
 - new `WCPI` contracts
 
- Could be accessed like this
+Could be accessed like this
 
-  ```ts
-  import { DEX } from "@ston-fi/sdk";
+```ts
+import { DEX } from "@ston-fi/sdk";
 
-  const router = DEX.v2_2.Router.WCPI;
-  const pool = DEX.v2_2.Pool.WCPI;
-  ```
+const router = DEX.v2_2.Router.WCPI;
+const pool = DEX.v2_2.Pool.WCPI;
+```
 
- Or like this
+Or like this
 
-  ```ts
-  import { WCPIRouterV2_2, WCPIPoolV2_2 } from "@ston-fi/sdk/dex/v2_2";
-  ```
+```ts
+import { WCPIRouterV2_2, WCPIPoolV2_2 } from "@ston-fi/sdk/dex/v2_2";
+```
 
 - new `WStable` contracts
 
- Could be accessed like this
+Could be accessed like this
 
-  ```ts
-  import { DEX } from "@ston-fi/sdk";
+```ts
+import { DEX } from "@ston-fi/sdk";
 
-  const router = DEX.v2_2.Router.WStable;
-  const pool = DEX.v2_2.Pool.WStable;
-  ```
+const router = DEX.v2_2.Router.WStable;
+const pool = DEX.v2_2.Pool.WStable;
+```
 
- Or like this
+Or like this
 
-  ```ts
-  import { WStableRouterV2_2, WStablePoolV2_2 } from "@ston-fi/sdk/dex/v2_2";
-  ```
+```ts
+import { WStableRouterV2_2, WStablePoolV2_2 } from "@ston-fi/sdk/dex/v2_2";
+```
 
 ### Changed
 
@@ -199,14 +254,14 @@ const contracts = dexFactory(routerInfo);
   const contracts = dexFactory(routerInfo).Router.CPI; // Property 'CPI' does not exist
   ```
 
- We are not expecting many of you to face these breaking changes, but in case of need, we temporarily add new fields to simplify migration.
- All you need to do is to use `_Router` instead of `Router` and `_Pool` instead of `_Pool` correspondently.
+We are not expecting many of you to face these breaking changes, but in case of need, we temporarily add new fields to simplify migration.
+All you need to do is to use `_Router` instead of `Router` and `_Pool` instead of `_Pool` correspondently.
 
-  ```ts
-  const contracts = dexFactory(routerInfo)._Router.CPI; // will work but deprecated. Should `.Router` should be used instead.
-  ```
+```ts
+const contracts = dexFactory(routerInfo)._Router.CPI; // will work but deprecated. Should `.Router` should be used instead.
+```
 
- But we are not recommending doing that since new `_*` fields are instances of Base* contracts and their usage with the routers of new types might lead to failed transactions.
+But we are not recommending doing that since new `_*` fields are instances of Base* contracts and their usage with the routers of new types might lead to failed transactions.
 
 ### Deprecated
 
@@ -334,11 +389,11 @@ const contracts = dexFactory(routerInfo);
 - Because of the frequent cases of pTON contracts being used with the uncopiable Router we changed the type declaration of the pTON in the Router contracts to allow only the pTON contract with the same version as the Router. Now Error will be thrown in case of mismatching versions
 
 ```ts
-const router = client.open(DEX.v2_1.Router.create('EQ...'));
+const router = client.open(DEX.v2_1.Router.create("EQ..."));
 
 const txParams = await router.getSwapTonToJettonTxParams({
   // ...
-  proxyTon: pTON.v1.create('EQ...'),
+  proxyTon: pTON.v1.create("EQ..."),
 });
 
 // [Error]: The version of the provided pTON (v1) does not match the expected version (v2_1)
@@ -361,7 +416,7 @@ router.create('EQ...')
 - pTON contract was added to the `DEX` object exported for each dex version to simplify it usage and illuminate additional import.
 
 ```ts
-import { DEX } from '@ston-fi/sdk/dex/v2_1';
+import { DEX } from "@ston-fi/sdk/dex/v2_1";
 
 const { Router, pTON } = DEX;
 ```
@@ -374,7 +429,7 @@ import { dexFactory } from "@ston-fi/sdk";
 
 const apiClient = new StonApiClient();
 
-const routerInfo = await apiClient.getRouter('EQ...');
+const routerInfo = await apiClient.getRouter("EQ...");
 
 const dex = dexFactory(routerInfo);
 
@@ -548,7 +603,7 @@ Here is an example of how swap with non yet minted [Points](https://tonviewer.co
 ### Added
 
 - DEX v2 contracts (`Router`, `Pool`, `LpAccount`, `Vault`);
-You can find a full list of DEX  v2 features in our [DOCS](https://docs.ston.fi/docs/developer-section/api-reference-v2)
+  You can find a full list of DEX v2 features in our [DOCS](https://docs.ston.fi/docs/developer-section/api-reference-v2)
 
 - pTON v2 contract
 
@@ -651,16 +706,18 @@ const txParams = await router.getSwapTonToJettonTxParams({
 ```
 
 - The `get*TxParams` methods now return objects with the type `SenderArguments` instead of `MessageData`. The purpose and shape of those objects almost identical, but these changes allow us to fit ton-core notation better and implement `send*`
-methods
+  methods
 
 Before
+
 ```js
-const txParams = await router.getSwapTonToJettonTxParams({ /** */ }); // { to, payload, gasAmount }
+const txParams = await router.getSwapTonToJettonTxParams({/** */}); // { to, payload, gasAmount }
 ```
 
 After
+
 ```js
-const txParams = await router.getSwapTonToJettonTxParams({ /** */ }); // { to, body, value }
+const txParams = await router.getSwapTonToJettonTxParams({/** */}); // { to, body, value }
 ```
 
 - `RouterV1.getData` method was renamed to `RouterV1.getRouterData` to match contract API
@@ -673,32 +730,31 @@ const txParams = await router.getSwapTonToJettonTxParams({ /** */ }); // { to, b
 - Contracts now have static `create` method to simplify instance creation.
 
 ```js
-import { FARM } from '@ston-fi/sdk/farm/v3';
+import { FARM } from "@ston-fi/sdk/farm/v3";
 
-const nft = FARM.NftItem.create('EQ...');
+const nft = FARM.NftItem.create("EQ...");
 ```
 
 - Contracts now have `send*` methods to simplify transaction sending with the @ton-core package
 
 ```js
-const wallet = client.open(WalletContractV4.create({ workchain, publicKey: keyPair.publicKey }));
+const wallet = client.open(
+  WalletContractV4.create({ workchain, publicKey: keyPair.publicKey }),
+);
 const router = client.open(new DEX.v1.Router());
 
-await router.sendSwapTonToJetton(
-  wallet.sender(keyPair.secretKey),
-  {
-    // tx arguments for `getSwapTonToJettonTxParams` method to build tx params
-  },
-);
+await router.sendSwapTonToJetton(wallet.sender(keyPair.secretKey), {
+  // tx arguments for `getSwapTonToJettonTxParams` method to build tx params
+});
 ```
 
 - `RouterV1.getPoolAddressByJettonMinters` method was added to simplify pool address determination by jetton minter addresses. Not router jetton wallet addresses as required in `RouterV1.getPoolAddress` method.
 
 ```js
 const pool = openedRouter.getPoolAddressByJettonMinters({
-  token0: 'EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO', // STON minter
-  token1: 'EQBX6K9aXVl3nXINCyPPL86C4ONVmQ8vK360u6dykFKXpHCa', // GEMSTON minter
-})
+  token0: "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO", // STON minter
+  token1: "EQBX6K9aXVl3nXINCyPPL86C4ONVmQ8vK360u6dykFKXpHCa", // GEMSTON minter
+});
 ```
 
 ### Removed
@@ -767,6 +823,7 @@ Revision as a term was removed from the SDK, and now each contract has a static
 Version enum keys was also changed from `V*` to `v*` to match with the StonFi API responses
 
 Before
+
 ```js
 import { Router, ROUTER_REVISION } from '@ston-fi/sdk';
 
@@ -777,10 +834,11 @@ const router = new Router(/** */, {
 ```
 
 After
+
 ```js
 import { DEX } from "@ston-fi/sdk";
 
-const router = new DEX.v1.Router(/** */)
+const router = new DEX.v1.Router(/** */);
 ```
 
 - Contract constructor now accepts a single object with named parameters
@@ -795,9 +853,10 @@ in the constructor parameters. Previously it was required to create a custom rev
 with overridden gas constants and pass it to the contract constructor to do so.
 
 Before
+
 ```js
-import TonWeb from 'tonweb';
-import { Router, ROUTER_REVISION, ROUTER_REVISION_ADDRESS } from '@ston-fi/sdk';
+import { Router, ROUTER_REVISION, ROUTER_REVISION_ADDRESS } from "@ston-fi/sdk";
+import TonWeb from "tonweb";
 
 const router = new Router(new TonWeb.HttpProvider(), {
   revision: ROUTER_REVISION.V1,
@@ -806,12 +865,13 @@ const router = new Router(new TonWeb.HttpProvider(), {
 ```
 
 After
+
 ```js
-import TonWeb from 'tonweb';
 import { DEX } from "@ston-fi/sdk";
+import TonWeb from "tonweb";
 
 const router = new DEX.v1.Router({
-  tonApiClient: new TonWeb.HttpProvider()
+  tonApiClient: new TonWeb.HttpProvider(),
 });
 ```
 
@@ -826,6 +886,7 @@ Also, because there are now three independent methods, we were able to adjust ga
 for each operation type, reducing the cost of the swap.
 
 Before
+
 ```js
 const swapJettonToJettonParams = await router.buildSwapJettonTxParams(/** */);
 const swapJettonToTonParams = await router.buildSwapJettonTxParams({
@@ -836,8 +897,11 @@ const swapTonToJettonParams = await router.buildSwapProxyTonTxParams(/** */);
 ```
 
 After
+
 ```js
-const swapJettonToJettonParams = await router.buildSwapJettonToJettonTxParams(/** */);
+const swapJettonToJettonParams = await router.buildSwapJettonToJettonTxParams(
+  /** */
+);
 const swapJettonToTonParams = await router.buildSwapJettonToTonTxParams(/** */);
 const swapTonToJettonParams = await router.buildSwapTonToJettonTxParams(/** */);
 ```
@@ -845,6 +909,7 @@ const swapTonToJettonParams = await router.buildSwapTonToJettonTxParams(/** */);
 - Interface of the Router v1 `getPoolAddress` method was unified with the `getPoolAddress`
 
 Before
+
 ```js
 const pool = await router.getPool({
   jettonAddresses: ["EQ...ABC", "EQ...CBA"],
@@ -852,10 +917,11 @@ const pool = await router.getPool({
 ```
 
 After
+
 ```js
 const pool = await router.getPool({
   token0: "EQ...ABC",
-  token1: "EQ...CBA"
+  token1: "EQ...CBA",
 });
 ```
 

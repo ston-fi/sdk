@@ -1,6 +1,6 @@
 {
   "name": "@ston-fi/sdk",
-  "version": "2.8.0",
+  "version": "3.0.1",
   "description": "Typescript SDK to interact with the Ston.fi DEX",
   "homepage": "https://github.com/ston-fi/sdk#readme",
   "license": "MIT",
