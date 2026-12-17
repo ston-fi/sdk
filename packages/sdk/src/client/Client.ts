@@ -14,9 +14,7 @@ export class Client extends TonClient {
     this.stonApiClient = options.stonApiClient ?? new StonApiClient();
   }
 
-  public override async callGetMethod(
-    ...args: Parameters<TonClient["callGetMethod"]>
-  ) {
+  public override async runMethod(...args: Parameters<TonClient["runMethod"]>) {
     if (args[1] === "get_wallet_address" && args[2]?.[0]?.type === "slice") {
       try {
         const jettonWalletAddress =
@@ -41,6 +39,6 @@ export class Client extends TonClient {
       }
     }
 
-    return super.callGetMethod(...args);
+    return super.runMethod(...args);
   }
 }

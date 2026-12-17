@@ -38,30 +38,30 @@ describe("Client", () => {
     });
   });
 
-  describe("callGetMethod", () => {
+  describe("runMethod", () => {
     const JETTON_ADDRESS = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO";
     const OWNER_ADDRESS = "EQAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D_8noARLOaB3i";
     const JETTON_WALLET_ADDRESS =
       "EQDZNLoqxGKZRNeJJMXgRsiNOvgF5Ay3QeDcyza9XEZmCryj";
 
-    it("should call super.callGetMethod if method is not get_wallet_address", async () => {
+    it("should call super.runMethod if method is not get_wallet_address", async () => {
       const client = new Client(DEPENDENCIES);
 
-      const callGetMethod = vi.spyOn(TonClient.prototype, "callGetMethod");
-      callGetMethod.mockImplementation(() =>
-        // @ts-expect-error: mock real implementation of callGetMethod method to avoid real network call
+      const runMethod = vi.spyOn(TonClient.prototype, "runMethod");
+      runMethod.mockImplementation(() =>
+        // @ts-expect-error: mock real implementation of runMethod method to avoid real network call
         Promise.resolve({ gas_used: 0, stack: [] }),
       );
 
-      const args: Parameters<TonClient["callGetMethod"]> = [
+      const args: Parameters<TonClient["runMethod"]> = [
         Address.parse(JETTON_ADDRESS),
         "not_get_wallet_address",
         [],
       ];
 
-      await client.callGetMethod(...args);
+      await client.runMethod(...args);
 
-      expect(callGetMethod).toBeCalledWith(...args);
+      expect(runMethod).toBeCalledWith(...args);
     });
 
     it("should call stonApiClient.getJettonWalletAddress if method is get_wallet_address", async () => {
@@ -78,9 +78,9 @@ describe("Client", () => {
         stonApiClient,
       });
 
-      const callGetMethod = vi.spyOn(TonClient.prototype, "callGetMethod");
+      const runMethod = vi.spyOn(TonClient.prototype, "runMethod");
 
-      const args: Parameters<TonClient["callGetMethod"]> = [
+      const args: Parameters<TonClient["runMethod"]> = [
         Address.parse("EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO"),
         "get_wallet_address",
         [
@@ -93,16 +93,16 @@ describe("Client", () => {
         ],
       ];
 
-      await client.callGetMethod(...args);
+      await client.runMethod(...args);
 
       expect(getJettonWalletAddress).toBeCalledWith({
         jettonAddress: "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO",
         ownerAddress: "EQAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D_8noARLOaB3i",
       });
-      expect(callGetMethod).not.toBeCalled();
+      expect(runMethod).not.toBeCalled();
     });
 
-    it("should call super.callGetMethod if method is get_wallet_address but stonApiClient.getJettonWalletAddress throws", async () => {
+    it("should call super.runMethod if method is get_wallet_address but stonApiClient.getJettonWalletAddress throws", async () => {
       const stonApiClient = new StonApiClient();
 
       const getJettonWalletAddress = vi.spyOn(
@@ -118,13 +118,13 @@ describe("Client", () => {
         stonApiClient,
       });
 
-      const callGetMethod = vi.spyOn(TonClient.prototype, "callGetMethod");
-      callGetMethod.mockImplementation(() =>
-        // @ts-expect-error: mock real implementation of callGetMethod method to avoid real network call
+      const runMethod = vi.spyOn(TonClient.prototype, "runMethod");
+      runMethod.mockImplementation(() =>
+        // @ts-expect-error: mock real implementation of runMethod method to avoid real network call
         Promise.resolve({ gas_used: 0, stack: [] }),
       );
 
-      const args: Parameters<TonClient["callGetMethod"]> = [
+      const args: Parameters<TonClient["runMethod"]> = [
         Address.parse("EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO"),
         "get_wallet_address",
         [
@@ -137,10 +137,10 @@ describe("Client", () => {
         ],
       ];
 
-      await client.callGetMethod(...args);
+      await client.runMethod(...args);
 
       expect(getJettonWalletAddress).toBeCalled();
-      expect(callGetMethod).toBeCalledWith(...args);
+      expect(runMethod).toBeCalledWith(...args);
     });
   });
 });

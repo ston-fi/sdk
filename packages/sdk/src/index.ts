@@ -1,4 +1,4 @@
-export * from "./client";
+export { Client } from "./client/Client";
 export * from "./contracts/dex";
 export * from "./contracts/farm";
 export * from "./contracts/pTON";
