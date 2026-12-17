@@ -50,6 +50,15 @@ This major release changes how we build the SDK and raises the minimum supported
 - `Client` now intercepts `get_wallet_address` calls in `runMethod` instead of `callGetMethod`. This restores jetton wallet address lookups through the STON.fi API.
 - Increased `FarmNftItemV3.gasConstants.unstakePerPool` from 0.13 to 0.15 TON. This increases the gas amount for each additional reward pool when unstaking.
 
+### @ston-fi/stake-sdk@2.0.0
+
+Under semantic versioning, raising the minimum supported version of `@ton/ton` requires a major release. The SDK's public API is unchanged, so you should be able to upgrade without changing your code.
+
+#### Breaking changes
+
+- Raised the minimum supported version of `@ton/ton` from `13.9.0` to `13.11.0`. Support for versions 14, 15 and 16 is unchanged.
+- Switched the SDK build from tsup to tsdown. The package remains ESM-only. We expect no changes to runtime behavior.
+
 ## 09-12-2026
 
 ### @ston-fi/sdk@2.8.0
