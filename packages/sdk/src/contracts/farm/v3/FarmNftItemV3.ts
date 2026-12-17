@@ -25,7 +25,7 @@ export class FarmNftItemV3 extends Contract {
     claimRewardsBase: toNano("0.35"),
     claimRewardsPerPool: toNano("0.13"),
     unstakeBase: toNano("0.45"),
-    unstakePerPool: toNano("0.13"),
+    unstakePerPool: toNano("0.15"),
     destroy: toNano("0.05"),
   };
 

@@ -38,7 +38,7 @@ describe("FarmNftItemV3", () => {
         "450000000n",
       );
       expect(FarmNftItemV3.gasConstants.unstakePerPool).toMatchInlineSnapshot(
-        "130000000n",
+        "150000000n",
       );
     });
   });
@@ -287,8 +287,8 @@ describe("FarmNftItemV3", () => {
       const poolsToGasMap = [
         [0, "450000000"],
         [1, "450000000"],
-        [2, "580000000"],
-        [3, "710000000"],
+        [2, "600000000"],
+        [3, "750000000"],
       ] as const;
 
       const contract = provider.open(FarmNftItemV3.create(ADDRESS));
