@@ -1,44 +1,26 @@
-import type { ContractProvider } from "@ton/ton";
+import { toNano } from "@ton/ton";
 
-import type { AddressType } from "../../../../types";
-import { JettonMinter } from "../../../core/JettonMinter";
-import { DEX_VERSION } from "../../constants";
-import { WStableRouterV2_1 } from "../../v2_1/router/WStableRouterV2_1";
+import { DEX_TYPE } from "../../constants";
 import { WStablePoolV2_2 } from "../pool/WStablePoolV2_2";
-import { VaultV2_2 } from "../vault/VaultV2_2";
+import { BaseRouterV2_2 } from "./BaseRouterV2_2";
 
-export class WStableRouterV2_2 extends WStableRouterV2_1 {
-  public static override readonly version: DEX_VERSION = DEX_VERSION.v2_2;
+export class WStableRouterV2_2 extends BaseRouterV2_2<WStablePoolV2_2> {
+  public static readonly dexType = DEX_TYPE.WStable;
 
-  public override async getPool(
-    provider: ContractProvider,
-    params: {
-      token0: AddressType;
-      token1: AddressType;
+  public static override readonly gasConstants = {
+    ...BaseRouterV2_2.gasConstants,
+    swapJettonToJetton: {
+      gasAmount: toNano("0.479"),
+      forwardGasAmount: toNano("0.419"),
     },
-  ) {
-    const poolAddress = await this.getPoolAddressByJettonMinters(
-      provider,
-      params,
-    );
-
-    return WStablePoolV2_2.create(poolAddress);
-  }
-
-  public override async getVault(
-    provider: ContractProvider,
-    params: {
-      user: AddressType;
-      tokenMinter: AddressType;
+    swapJettonToTon: {
+      gasAmount: toNano("0.479"),
+      forwardGasAmount: toNano("0.419"),
     },
-  ) {
-    const tokenMinter = provider.open(JettonMinter.create(params.tokenMinter));
+    swapTonToJetton: {
+      forwardGasAmount: toNano("0.479"),
+    },
+  };
 
-    const vaultAddress = await this.getVaultAddress(provider, {
-      user: params.user,
-      tokenWallet: await tokenMinter.getWalletAddress(this.address),
-    });
-
-    return VaultV2_2.create(vaultAddress);
-  }
+  protected readonly Pool = WStablePoolV2_2;
 }

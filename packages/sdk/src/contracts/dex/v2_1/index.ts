@@ -18,7 +18,9 @@ export { LpAccountV2_1 };
 export { VaultV2_1 } from "./vault/VaultV2_1";
 
 /** @deprecated. Use explicit Router instead (e.g. DEX.Router.CPI) or use `dexFactory` */
-export class RouterV2_1 extends BaseRouterV2_1 {
+export class RouterV2_1 extends BaseRouterV2_1<BasePoolV2_1> {
+  protected readonly Pool = BasePoolV2_1;
+
   public static readonly CPI = CPIRouterV2_1;
   public static readonly Stable = StableRouterV2_1;
   public static readonly WCPI = WCPIRouterV2_1;

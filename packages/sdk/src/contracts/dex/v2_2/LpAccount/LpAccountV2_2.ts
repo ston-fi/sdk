@@ -1,11 +1,11 @@
 import { DEX_VERSION } from "../../constants";
 import {
-  LpAccountV2_1,
-  type LpAccountV2_1Options,
-} from "../../v2_1/LpAccount/LpAccountV2_1";
+  LpAccountV2,
+  type LpAccountV2Options,
+} from "../../v2/LpAccount/LpAccountV2";
 
-export interface LpAccountV2_2Options extends LpAccountV2_1Options {}
+export interface LpAccountV2_2Options extends LpAccountV2Options {}
 
-export class LpAccountV2_2 extends LpAccountV2_1 {
-  public static override readonly version: DEX_VERSION = DEX_VERSION.v2_2;
+export class LpAccountV2_2 extends LpAccountV2 {
+  public static readonly version: DEX_VERSION = DEX_VERSION.v2_2;
 }

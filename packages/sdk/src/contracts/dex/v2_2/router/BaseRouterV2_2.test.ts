@@ -8,7 +8,11 @@ import {
 import { DEX_VERSION } from "../../constants";
 import { BasePoolV2_2 } from "../pool/BasePoolV2_2";
 import { VaultV2_2 } from "../vault/VaultV2_2";
-import { BaseRouterV2_2 } from "./BaseRouterV2_2";
+import { BaseRouterV2_2 as AbstractBaseRouterV2_2 } from "./BaseRouterV2_2";
+
+class BaseRouterV2_2 extends AbstractBaseRouterV2_2<BasePoolV2_2> {
+  protected readonly Pool = BasePoolV2_2;
+}
 
 const USER_WALLET_ADDRESS = "UQAQnxLqlX2B6w4jQzzzPWA8eyWZVZBz6Y0D_8noARLOaEAn";
 const ROUTER_ADDRESS = "kQALh-JBBIKK7gr0o4AVf9JZnEsFndqO0qTCyT-D-yBsWk0v";
