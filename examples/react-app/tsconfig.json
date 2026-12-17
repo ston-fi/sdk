@@ -4,17 +4,20 @@
     "paths": {
       "@/*": ["./*"]
     },
-    "lib": ["es2022", "DOM", "DOM.Iterable"],
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
+    "lib": ["es2022", "DOM"],
+    "types": ["node"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true
   },
-  "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx"
+  ],
   "exclude": ["node_modules"]
 }

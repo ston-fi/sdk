@@ -14,7 +14,7 @@
     "oxfmt": "0.75.0",
     "oxlint": "1.90.0",
     "turbo": "2.11.10",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "packageManager": "pnpm@12.12.0"
 }

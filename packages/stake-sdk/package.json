@@ -18,22 +18,21 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    "./package.json": "./package.json",
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsdown",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
-    "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test --run && pnpm run build && pnpm attw --profile esm-only --pack . && pnpm publint"
+    "prepublishOnly": "pnpm run lint && pnpm run typecheck && pnpm run test --run && pnpm run build"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "catalog:",
-    "esbuild-analyzer": "catalog:",
+    "@arethetypeswrong/core": "catalog:",
     "publint": "catalog:",
-    "tsup": "catalog:",
+    "tsdown": "catalog:",
     "vitest": "catalog:"
   },
   "peerDependencies": {

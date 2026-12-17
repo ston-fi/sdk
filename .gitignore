@@ -21,6 +21,5 @@ coverage
 *.local
 
 /packages/*/
-/packages/*/build-report.html
 !/packages/sdk/
 !/packages/stake-sdk/
